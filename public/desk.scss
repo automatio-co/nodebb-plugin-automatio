@@ -22,3 +22,8 @@
 .automatio-desk__answer pre{overflow-x:auto}
 .automatio-desk__note{margin:14px 0 0;color:#5b6474;font-size:12.5px}
 .automatio-desk__actions{display:flex;flex-wrap:wrap;gap:8px}
+.automatio-desk__answer :first-child{margin-top:0}
+.automatio-desk__answer p{margin:0 0 .8em}
+.automatio-desk__answer ul{margin:0 0 .8em;padding-left:1.6em;list-style:disc outside}
+.automatio-desk__answer ol{margin:0 0 .8em;padding-left:1.6em;list-style:decimal outside}
+.automatio-desk__answer a{color:#0b57d0;text-decoration:underline}

@@ -5,9 +5,13 @@
  *   data-url      where to post
  *   data-fields   JSON object with fields sent on every call, for example the CSRF token
  *   data-headers  JSON object with headers sent on every call
+ *   data-json     "1" sends the fields as JSON and not as a form
  *   data-draft    "1" shows "Save as draft"
  *   data-insert   "1" shows "Insert", which sends the event automatio:insert with { html, markdown, title }
  *   data-labels   JSON object that replaces the texts below
+ *
+ * A function in the element's property automatioHeaders gives headers that change, for example a
+ * token that is renewed while the page is open.
  */
 (function () {
   "use strict";
@@ -135,18 +139,16 @@
     }
 
     function post(data) {
-      var body = new URLSearchParams();
-      [fields, data].forEach(function (group) {
-        Object.keys(group).forEach(function (name) {
-          body.append(name, group[name]);
-        });
-      });
+      var asJson = root.getAttribute("data-json") === "1";
+      var all = Object.assign({}, fields, data);
+      var fresh = typeof root.automatioHeaders === "function" ? root.automatioHeaders() : {};
+      var type = asJson ? { "Content-Type": "application/json" } : {};
       return window
         .fetch(url, {
           method: "POST",
           credentials: "same-origin",
-          headers: Object.assign({ Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }, headers),
-          body: body
+          headers: Object.assign({ Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }, type, headers, fresh),
+          body: asJson ? JSON.stringify(all) : new URLSearchParams(all)
         })
         .then(function (response) {
           return response.text().then(function (text) {
