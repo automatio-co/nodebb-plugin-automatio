@@ -13,6 +13,7 @@
 @keyframes automatio-desk-turn{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.automatio-desk--busy .automatio-desk__state::before{animation-duration:4s}}
 .automatio-desk__answer:not(:empty){margin:0 0 12px;padding:16px 20px;border:1px solid #dfe2e8;border-radius:8px;background:#fff;color:#1c2330;overflow-wrap:anywhere}
+.automatio-desk__answer h1{margin:0 0 .4em;font-size:21px}
 .automatio-desk__answer h2{margin:.9em 0 .4em;font-size:19px}
 .automatio-desk__answer h3{margin:.9em 0 .4em;font-size:16px}
 .automatio-desk__answer h4{margin:.9em 0 .4em;font-size:14px}
