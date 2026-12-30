@@ -11,11 +11,11 @@ Research from the composer. The plugin adds a search button next to the formatti
 
 ## Install
 
-In the admin area under Extend, Plugins, search for `nodebb-plugin-automatio`, or:
+In the admin area under Extend, Plugins, search for `@automatio-ai/nodebb-plugin-automatio`, or:
 
 ```bash
-npm install nodebb-plugin-automatio
-./nodebb activate nodebb-plugin-automatio
+npm install @automatio-ai/nodebb-plugin-automatio
+./nodebb activate @automatio-ai/nodebb-plugin-automatio
 ./nodebb build && ./nodebb restart
 ```
 

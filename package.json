@@ -1,6 +1,6 @@
 {
-  "name": "nodebb-plugin-automatio",
-  "version": "1.0.0",
+  "name": "@automatio-ai/nodebb-plugin-automatio",
+  "version": "1.0.1",
   "description": "Research a question, write a draft, check a text or read a page from the NodeBB composer, with the Automatio agent",
   "main": "library.js",
   "license": "MIT",
@@ -10,6 +10,7 @@
   "author": { "name": "Automatio", "email": "support@automatio.ai", "url": "https://automatio.ai" },
   "keywords": ["nodebb", "plugin", "automatio", "ai", "ai-agent", "research", "composer"],
   "files": ["library.js", "plugin.json", "lib", "public", "templates", "LICENSE", "README.md"],
+  "publishConfig": { "access": "public" },
   "engines": { "node": ">=20" },
   "scripts": { "test": "node --test test/*.test.js" },
   "nbbpm": { "compatibility": "^4.0.0" }

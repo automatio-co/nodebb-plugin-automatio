@@ -1,5 +1,5 @@
 {
-	"id": "nodebb-plugin-automatio",
+	"id": "@automatio-ai/nodebb-plugin-automatio",
 	"url": "https://github.com/automatio-co/nodebb-plugin-automatio",
 	"library": "./library.js",
 	"hooks": [
