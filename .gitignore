@@ -1,0 +1,5 @@
+node_modules/
+shots/
+automatio-php/
+*.tgz
+package-lock.json

@@ -1,0 +1,18 @@
+{
+	"id": "nodebb-plugin-automatio",
+	"url": "https://github.com/automatio-co/nodebb-plugin-automatio",
+	"library": "./library.js",
+	"hooks": [
+		{ "hook": "static:app.load", "method": "init" },
+		{ "hook": "static:api.routes", "method": "addRoutes" },
+		{ "hook": "filter:admin.header.build", "method": "addAdminNavigation" },
+		{ "hook": "filter:config.get", "method": "addConfig" }
+	],
+	"scripts": ["public/main.js"],
+	"scss": ["public/desk.scss"],
+	"modules": {
+		"automatio-desk.js": "./public/desk.js",
+		"../admin/plugins/automatio.js": "./public/admin.js"
+	},
+	"templates": "templates"
+}
