@@ -1,6 +1,6 @@
 {
   "name": "@automatio-ai/nodebb-plugin-automatio",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Research a question, write a draft, check a text or read a page from the NodeBB composer, with the Automatio agent",
   "main": "library.js",
   "license": "MIT",

@@ -39,6 +39,22 @@ test('asks, looks and shows the answer', async () => {
 	assert.equal(seen.html, '<p># A</p>');
 });
 
+test('a remark before the draft stays out of it', async () => {
+	const done = result => [200, { jobId: 'job-1', status: 'completed', result }];
+	const { calls, desk } = setup([
+		[202, { jobId: 'job-1', status: 'running' }],
+		done('I have the facts. Here is the draft:\n\n=== TEXT ===\n\n# Bees\n\nA text.'),
+		done('Title\n===\n\nA text without the line'),
+		done('# Whole\n\n=== TEXT ===\n'),
+	]);
+	const { ref } = await desk().handle({ do: 'ask', kind: 'draft', text: 'Bees', intent: INTENT });
+	assert.match(calls[0].body.goal, /=== TEXT ===/);
+	const look = async () => (await desk().handle({ do: 'look', ref })).markdown;
+	assert.equal(await look(), '# Bees\n\nA text.');
+	assert.equal(await look(), 'Title\n===\n\nA text without the line');
+	assert.equal(await look(), '# Whole');
+});
+
 test('a repeat is the same task, and another person cannot read it', async () => {
 	const started = [202, { jobId: 'job-1', status: 'running' }];
 	const { calls, desk } = setup([started, started, started]);
